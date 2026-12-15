@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Bandeau hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens repris tels quels de apps/web/src/app/globals.css */
+  :root {
+    --ink: #0a1a3f;
+    --ink-deep: #050d24;
+    --ink-5: #7b89b0;
+    --gold: #ffd23f;
+    --paper: #fafaf7;
+    --mute: #5b6478;
+    --line: #e5e5dc;
+
+    --bg: var(--paper);
+    --titre: var(--ink);
+    --sous-titre: var(--mute);
+    --trame: var(--ink);
+    --trame-opacite: 0.45;
+    /* Bien plus bas que les 0.55 du site : sur une page le halo monte derriere
+       un hero plein ecran et le rail de projets, il se lit comme une chaleur de
+       fond. Recadre sur 400 px de haut, le meme alpha devient une tache orange
+       qui mange la moitie droite du bandeau. */
+    --halo-opacite: 0.20;
+    --mono: var(--mute);
+  }
+
+  /* Variante sombre : on inverse sur ink-deep plutot que sur le gris de GitHub,
+     pour rester dans l'identite. Le gold ne bouge pas, c'est l'accent. */
+  html[data-theme="dark"] {
+    --bg: var(--ink-deep);
+    --titre: var(--paper);
+    --sous-titre: var(--ink-5);
+    --trame: #6f81b8;
+    --trame-opacite: 0.30;
+    --halo-opacite: 0.26;
+    --mono: var(--ink-5);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1280px;
+    height: 400px;
+    background: var(--bg);
+    font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  .bloc { position: relative; isolation: isolate; width: 1280px; height: 400px; overflow: hidden; }
+
+  /* ---- ServiceBackdrop : halo chaud ancre en bas, boite a 160% pour que le
+     rayon farthest-corner porte jusque dans le hero (cf. le commentaire du
+     composant). ---- */
+  /* 95% et non les 160% du site : WarmGlow calcule son rayon en
+     farthest-corner depuis le bas de SA boite. A 160% d'un bandeau large, le
+     rayon depasse 1400 px et la lueur couvre tout le cadre au lieu de monter
+     du bas. */
+  .halo-boite {
+    position: absolute; inset-inline: 0; bottom: 0;
+    height: 95%;
+    opacity: var(--halo-opacite);
+    pointer-events: none;
+  }
+  .halo {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 50% 100%, rgba(255, 69, 0, 0.6) 0%, transparent 60%),
+      radial-gradient(circle at 50% 100%, rgba(255, 140, 0, 0.4) 0%, transparent 70%),
+      radial-gradient(circle at 50% 100%, rgba(255, 215, 0, 0.3) 0%, transparent 80%);
+  }
+
+  /* ---- Rayures ink, masquees par deux arcs radiaux composes en intersect ---- */
+  .trame {
+    position: absolute; inset: 0;
+    opacity: var(--trame-opacite);
+    background-image: repeating-linear-gradient(90deg,
+      var(--trame) 0px, var(--trame) 2px, transparent 2px, transparent 52px);
+    -webkit-mask-image:
+      radial-gradient(ellipse 140% 105% at 50% 100%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.6) 42%, rgba(0,0,0,0.28) 70%, rgba(0,0,0,0) 92%),
+      radial-gradient(ellipse 155% 30% at 50% 100%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,1) 88%);
+    mask-image:
+      radial-gradient(ellipse 140% 105% at 50% 100%, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.6) 42%, rgba(0,0,0,0.28) 70%, rgba(0,0,0,0) 92%),
+      radial-gradient(ellipse 155% 30% at 50% 100%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,1) 88%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  /* Fondu de sortie en bas, sinon le halo est tranche net */
+  .fondu {
+    position: absolute; inset-inline: 0; bottom: 0; height: 14%;
+    background: linear-gradient(to bottom, transparent 0%, var(--bg) 100%);
+  }
+
+  /* ---- Contenu : aligne a gauche, meme gouttiere que md:px-14 (56px) ---- */
+  .contenu {
+    position: relative; z-index: 10;
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 56px;
+  }
+
+  h1 {
+    font-weight: 700;
+    font-size: 76px;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--titre);
+    max-width: 16ch;
+  }
+
+  /* Highlight : bloc gold DERRIERE le texte, legerement plus court que la
+     hauteur de ligne pour lire comme un surlignage. */
+  .surligne { position: relative; isolation: isolate; display: inline-block; }
+  .surligne::before {
+    content: "";
+    position: absolute;
+    left: -0.1em; right: -0.1em; top: 0.14em; bottom: 0.06em;
+    background: var(--gold);
+    border-radius: 4px;
+    z-index: -1;
+  }
+  /* Sur fond sombre le texte reste ink : il est pose sur le gold, pas sur le fond. */
+  html[data-theme="dark"] .surligne { color: var(--ink); }
+
+  .sous-titre {
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    color: var(--sous-titre);
+    max-width: 34ch;
+    text-wrap: pretty;
+  }
+
+  .mono {
+    margin-top: 26px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--mono);
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+  .mono .sep { color: var(--gold); }
+</style>
+</head>
+<body>
+  <div class="bloc">
+    <div class="halo-boite"><div class="halo"></div></div>
+    <div class="trame"></div>
+    <div class="fondu"></div>
+    <div class="contenu">
+      <h1>Yanis Akododja<br><span class="surligne">Développeur fullstack</span></h1>
+      <p class="sous-titre">Je conçois des sites et des applications sur mesure. Fondateur de YUXDEV, à Bordeaux.</p>
+      <div class="mono">
+        <span>Next.js</span><span class="sep">·</span>
+        <span>React</span><span class="sep">·</span>
+        <span>TypeScript</span><span class="sep">·</span>
+        <span>Django</span><span class="sep">·</span>
+        <span>PostgreSQL</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
