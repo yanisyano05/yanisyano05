@@ -67,9 +67,9 @@ Boutique fictive, entièrement côté client : fiche produit, page boutique, tra
 ## Activité
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=yanisyano05&show_icons=true&hide_border=true&hide_title=true&bg_color=050d24&text_color=7b89b0&icon_color=ffd23f&ring_color=ffd23f">
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats.vercel.app/api?username=yanisyano05&show_icons=true&hide_border=true&hide_title=true&bg_color=fafaf7&text_color=5b6478&icon_color=0a1a3f&ring_color=0a1a3f">
-  <img src="https://github-readme-stats.vercel.app/api?username=yanisyano05&show_icons=true&hide_border=true&hide_title=true&bg_color=fafaf7&text_color=5b6478&icon_color=0a1a3f&ring_color=0a1a3f" alt="Statistiques GitHub de yanisyano05" height="160">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-rose-two-78.vercel.app/api?username=yanisyano05&show_icons=true&include_all_commits=true&hide_border=true&hide_title=true&bg_color=050d24&text_color=7b89b0&icon_color=ffd23f&ring_color=ffd23f">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-rose-two-78.vercel.app/api?username=yanisyano05&show_icons=true&include_all_commits=true&hide_border=true&hide_title=true&bg_color=fafaf7&text_color=5b6478&icon_color=0a1a3f&ring_color=0a1a3f">
+  <img src="https://github-readme-stats-rose-two-78.vercel.app/api?username=yanisyano05&show_icons=true&include_all_commits=true&hide_border=true&hide_title=true&bg_color=fafaf7&text_color=5b6478&icon_color=0a1a3f&ring_color=0a1a3f" alt="Statistiques GitHub de yanisyano05" height="160">
 </picture>
 
 ---
